@@ -1,0 +1,226 @@
+# SE3 Diffusion for RNA - .gitignore
+
+# ========================================
+# Python Development Environment
+# ========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ========================================
+# Deep Learning & Training Outputs
+# ========================================
+# Model checkpoints and weights
+ckpt/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.model
+*.weights
+
+# Training logs and monitoring
+logs/
+swanlab/
+swanlog/
+wandb/
+tensorboard/
+*.log
+
+# Evaluation and inference outputs
+eval_outputs/
+outputs/
+results/
+samples/
+generated/
+
+# ========================================
+# Caching and Temporary Files
+# ========================================
+# Various cache directories
+.cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+.coverage
+.cache
+
+# Hydra configuration outputs
+multirun/
+.hydra/
+
+# ========================================
+# Data Files
+# ========================================
+# Large data files (keep small examples)
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.npy
+*.npz
+
+# Protein/RNA structure files (except small examples)
+*.pdb
+*.cif
+*.mmcif
+!examples/**/*.pdb
+!examples/**/*.cif
+!tests/**/*.pdb
+!tests/**/*.cif
+
+# Data directories
+data/
+data/raw/
+data/processed/
+data/external/
+datasets/
+database/data/
+
+# ========================================
+# IDE and Editor Files
+# ========================================
+# VSCode
+.vscode/
+.github/
+*.code-workspace
+.cursor/
+.gemini/
+.augment/
+
+# PyCharm
+.idea/
+*.iml
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb
+
+# Vim/Emacs
+*.swp
+*.swo
+*~
+.#*
+#*#
+
+# ========================================
+# System Files
+# ========================================
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Linux
+.directory
+
+# ========================================
+# Environment and Configuration
+# ========================================
+# Virtual environments
+venv/
+env/
+ENV/
+.env
+.venv
+conda-meta/
+.conda/
+
+# Environment variables and secrets
+.env.local
+.env.*.local
+config/local/
+config/personal/
+*.key
+*.pem
+secrets/
+
+# ========================================
+# Temporary and Backup Files
+# ========================================
+# Temporary files
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Backup files
+*.bak
+*.backup
+*.orig
+
+# ========================================
+# Project Specific
+# ========================================
+# RhoFold specific
+RhoFold/database/data/
+RhoFold/tmp/
+
+# OpenFold specific
+openfold/resources/params/
+
+# SE3 Transformer outputs
+se3_transformer/outputs/
+
+# Analysis outputs
+analysis/imgs/
+analysis/metrics_results/
+
+# ========================================
+# Distributed Training
+# ========================================
+# NCCL and distributed training logs
+nccl_*.log
+*.out
+*.err
+slurm-*.out
+
+# ========================================
+# Documentation Build
+# ========================================
+docs/_build/
+docs/build/
+site/
+
+# ========================================
+# Testing
+# ========================================
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+*.cover
+.hypothesis/
+
+# ========================================
+# Linting and Formatting
+# ========================================
+.black
+.flake8
+.isort.cfg
