@@ -17,34 +17,12 @@ All models share a common UNet architecture and support training, sampling, and 
 - **Configurable**: YAML-based configuration system
 - **Visualization**: Image logging during training
 
-## Project Structure
-
-```
-.
-├── configs/              # Configuration files for each model
-├── data/                 # CIFAR-10 dataset storage
-├── src/                  # Source code
-│   ├── ddpm.py           # DDPM implementation
-│   ├── score_sde.py      # Score SDE implementation
-│   ├── flow_matching.py  # Flow Matching implementation
-│   ├── sde/              # Unified SDE abstraction
-│   ├── unet.py           # UNet model architecture
-│   ├── datasets.py       # Data loading utilities
-│   └── utils.py          # Utility functions
-├── checkpoints/          # Model checkpoints
-├── swanlog/              # Training logs
-├── train.py              # Training script
-├── sample.py             # Image generation script
-├── evaluate.py           # Model evaluation script
-└── train_demo.sh         # Demo training script
-```
-
 ## Installation
 
 1. Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/thenicealex/DDPM.git
 cd ddpm
 ```
 
@@ -110,37 +88,9 @@ python evaluate.py --model_type fm --run_name fm-run --checkpoints_dir checkpoin
 ## Configuration
 
 Each model type has a corresponding YAML configuration file in the `configs/` directory:
-
-### DDPM Configuration (configs/ddpm.yaml)
-
-```yaml
-model:
-  type: ddpm
-  T: 1000
-  unet:
-    ch: 128
-    ch_mult: [1, 2, 3, 4]
-    attn: [2]
-    num_res_blocks: 2
-    dropout: 0.15
-training:
-  epochs: 100
-  batch_size: 128
-  lr: 1.0e-4
-  timesteps: 1000
-logging:
-  project_name: DiffusionModels-CIFAR10
-  run_name: ddpm-run
-  log_image_freq: 5
-  num_log_images: 16
-paths:
-  checkpoint_dir: ./checkpoints
-sampling:
-  eval_batch_size: 64
-  fid_num_images: 10000
-```
-
-Similar configurations exist for Score SDE (`configs/score.yaml`) and Flow Matching (`configs/fm.yaml`).
+- `ddpm.yaml`: Configuration for DDPM model
+- `score.yaml`: Configuration for Score SDE model
+- `fm.yaml`: Configuration for Flow Matching model
 
 ## Results
 
